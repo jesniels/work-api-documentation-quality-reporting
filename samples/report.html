@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Service Offering Report</title>
+<style>
+    :root {
+        --navy: #0B1A4A;
+        --orange: #FF4B26;
+        --peach: #F7DDC9;
+        --grey-blue: #A9C4C4;
+        --light-grey: #F2F2F2;
+        --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: var(--light-grey);
+        color: var(--navy);
+        margin: 0;
+        padding: 0 0 3rem 0;
+    }
+    header {
+        background: var(--navy);
+        color: var(--white);
+        padding: 2.5rem 3rem;
+    }
+    header h1 { margin: 0 0 0.5rem 0; font-size: 1.9rem; }
+    header p { margin: 0; color: var(--peach); }
+    main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; margin-bottom: 2.5rem; }
+    .card {
+        background: var(--white);
+        border-radius: 10px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 6px rgba(11, 26, 74, 0.1);
+        border-top: 6px solid var(--navy);
+    }
+    .card:nth-child(2) { border-top-color: var(--orange); }
+    .card:nth-child(3) { border-top-color: var(--grey-blue); }
+    .card:nth-child(4) { border-top-color: var(--peach); }
+    .card:nth-child(5) { border-top-color: var(--orange); }
+    .card .value { font-size: 2.4rem; font-weight: 700; }
+    .card .label { color: #444; margin-top: 0.25rem; }
+    section {
+        background: var(--white);
+        border-radius: 10px;
+        padding: 1.5rem 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 2px 6px rgba(11, 26, 74, 0.1);
+    }
+    section h2 {
+        color: var(--navy);
+        border-bottom: 3px solid var(--peach);
+        padding-bottom: 0.5rem;
+    }
+    table { width: 100%; border-collapse: collapse; table-layout: auto; }
+    th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--light-grey); vertical-align: top; }
+    th { color: var(--navy); }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    .mismatch-note { color: var(--orange); font-size: 0.85rem; }
+    .note { color: #555; font-size: 0.9rem; font-style: italic; }
+    .table-scroll { overflow-x: auto; }
+    .dept-row { cursor: pointer; }
+    .dept-row:hover { background: var(--light-grey); }
+    .toggle-cell { width: 1.5rem; text-align: center; }
+    .arrow { display: inline-block; color: var(--orange); }
+    .dept-detail { display: none; }
+    .dept-detail > td { padding: 0 0 1rem 2.5rem; border-bottom: 1px solid var(--light-grey); }
+    .detail-table { width: 100%; border-collapse: collapse; background: var(--light-grey); }
+    .detail-table th, .detail-table td { padding: 0.35rem 0.6rem; font-size: 0.9rem; border-bottom: 1px solid var(--white); }
+    @media (max-width: 700px) { header { padding: 2rem 1.5rem; } }
+    footer { text-align: center; color: #777; font-size: 0.85rem; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<header>
+    <h1>Service Offering Report</h1>
+    <p>BEC REST API service offerings &mdash; EPO id, department and owner cross-check</p>
+</header>
+<main>
+    <div class="cards">
+        <div class="card">
+            <div class="value">6</div>
+            <div class="label">Service offerings</div>
+        </div>
+        <div class="card">
+            <div class="value">4</div>
+            <div class="label">EPO ids</div>
+        </div>
+        <div class="card">
+            <div class="value">1</div>
+            <div class="label">Departments</div>
+        </div>
+        <div class="card">
+            <div class="value">1</div>
+            <div class="label">Owners / managers</div>
+        </div>
+        <div class="card">
+            <div class="value">0</div>
+            <div class="label">Unknown API products</div>
+        </div>
+    </div>
+
+    <section>
+        <h2>Service offerings with BEC REST API as parent</h2>
+        <p class="note">All service offerings in this list myst be adjusted or deleted from ServiceNow to be compliant with FSA requirements.</p>
+        <p class="note">Inconsistency in owners (Heimdal versus EPO) is noted in the table below. We suggest that this is fixed to ensure proper ownership tracking.</p>        
+        <p class="note">Service offerings not matching an API product is listed in a seperate table below as well. These will need to be deleted or adjusted, depending on their status.</p>
+        <p class="note">Click a department row to expand it and see its individual service offerings that is <b>requires</b> to be changed.</p>
+        <div class="table-scroll">
+        <table>
+            <tr>
+                <th></th>
+                <th>Department</th>
+                <th class="num">API service offerings</th>
+                <th>Owner name</th>
+            </tr>
+            <tr class="dept-row" onclick="toggleDept(this)"><td class="toggle-cell"><span class="arrow">&#9656;</span></td><td>68021 - Markets &amp; Data</td><td class="num">6</td><td>Henrik Hermann (HHX)</td></tr><tr class="dept-detail"><td colspan="4"><table class="detail-table"><tr><th>API service offering</th><th>API Product</th><th>EPO id</th></tr><tr><td>API - Anna DSB</td><td>anna-dsb-api</td><td>4965</td></tr>
+<tr><td>API - Financial Instrument Prices incl. External Source</td><td>financial-instrument-prices-incl-external-source-v1</td><td>7268</td></tr>
+<tr><td>API - Delayed Market Prices</td><td>delayed-market-prices-api-v1</td><td>6424</td></tr>
+<tr><td>API - Bank Instant Prices</td><td>bank-instant-prices-v1</td><td>6424</td></tr>
+<tr><td>API - Financial Instrument Prices</td><td>financial-instrument-prices-v1</td><td>7268</td></tr>
+<tr><td>API - DeltaConX Integration</td><td>deltaconx-integ-v1</td><td>6775</td></tr></table></td></tr>
+        </table>
+        </div>
+    </section>
+
+</main>
+<footer>
+    For any questions, please contact Peter Ramsby (PBY) or Jesper Nielsen (JNX)
+</footer>
+<script>
+function toggleDept(row) {
+    var detail = row.nextElementSibling;
+    var arrow = row.querySelector('.arrow');
+    var isOpen = detail.style.display === 'table-row';
+    detail.style.display = isOpen ? 'none' : 'table-row';
+    arrow.innerHTML = isOpen ? '&#9656;' : '&#9662;';
+}
+</script>
+</body>
+</html>
